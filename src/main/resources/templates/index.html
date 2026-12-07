@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseWise - Home</title>
+	<link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+		.logo {
+		    display: flex;
+		    align-items: center;
+		    gap: 10px;
+		    font-size: 24px;
+		    font-weight: bold;
+		    color: #1e40af;
+		}
+
+		.logo img {
+		    width: 42px;
+		    height: 42px;
+		    object-fit: contain;
+		}
+
+        .navbar a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: bold;
+            margin-left: 22px;
+        }
+
+        .navbar a:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 65px auto 40px;
+            padding: 65px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            border-radius: 16px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #eff6ff;
+            max-width: 650px;
+            margin: 10px auto;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 28px;
+            background: white;
+            color: #1e40af;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .hero .btn:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            transition: 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .feature-card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .feature-card a:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero {
+                margin: 25px 15px;
+                padding: 45px 20px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+		<div class="logo">
+		    <img src="/images/expensewise-logo.png" alt="ExpenseWise Logo">
+		    <span>ExpenseWise</span>
+		</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/transactions">Transactions</a>
+            <a href="/transactions/dashboard">Dashboard</a>
+            <a href="/budget">Budget</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to ExpenseWise!</h1>
+
+        <p>
+            Take control of your finances with a smarter and simpler
+            way to track your daily expenses.
+        </p>
+
+        <p>
+            Manage your spending, monitor your budget and understand
+            where your money goes.
+        </p>
+
+        <a href="/transactions" class="btn">Get Started</a>
+    </section>
+
+    <section class="features">
+
+        <h2>Manage Your Finances Easily</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Expense Management</h3>
+                <p>
+                    Add, edit, delete and manage your daily
+                    transactions in one place.
+                </p>
+                <a href="/transactions">View Transactions</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Expense Dashboard</h3>
+                <p>
+                    View total expenses, category-wise spending
+                    and monthly expense trends.
+                </p>
+                <a href="/transactions/dashboard">View Dashboard</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Monthly Budget</h3>
+                <p>
+                    Set monthly spending limits, monitor your
+                    remaining budget and track progress.
+                </p>
+                <a href="/budget">Manage Budget</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>ExpenseWise - Your Personal Expense Tracker</p>
+        <p>Manage Smartly. Spend Wisely.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseWise Dashboard</title>
+	<link rel="icon" type="image/png"
+	href="/images/expensewise-logo.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .welcome {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h2 {
+            margin-top: 0;
+        }
+
+        .dashboard-link {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .dashboard-link:hover {
+            background: #1d4ed8;
+        }
+		
+		/* Dashboard overview cards */
+		.overview-grid {
+		    display: grid;
+		    grid-template-columns: repeat(3, 1fr);
+		    gap: 20px;
+		    margin-bottom: 25px;
+		}
+
+		.stat-card {
+		    background: white;
+		    padding: 22px;
+		    border-radius: 10px;
+		    border: 1px solid #e2e8f0;
+		    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+		    border-left: 5px solid #2563eb;
+		}
+
+		.stat-card h3 {
+		    margin: 0 0 12px;
+		    color: #64748b;
+		    font-size: 15px;
+		}
+
+		.stat-card p {
+		    margin: 0;
+		    font-size: 26px;
+		    font-weight: bold;
+		    color: #1e3a8a;
+		}
+
+		/* Dashboard cards */
+		.dashboard-card {
+		    background: white;
+		    padding: 25px;
+		    border-radius: 10px;
+		    border: 1px solid #e2e8f0;
+		    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+		    margin-bottom: 25px;
+		}
+
+		.dashboard-card h2 {
+		    color: #1e40af;
+		    margin-top: 0;
+		    margin-bottom: 20px;
+		}
+
+		/* Dashboard tables */
+		.dashboard-card table {
+		    width: 100%;
+		    border-collapse: collapse;
+		}
+
+		.dashboard-card th {
+		    background: #2563eb;
+		    color: white;
+		    padding: 12px;
+		    text-align: left;
+		}
+
+		.dashboard-card td {
+		    padding: 12px;
+		    border-bottom: 1px solid #e2e8f0;
+		}
+
+		.dashboard-card tbody tr:nth-child(even) {
+		    background: #f8fafc;
+		}
+
+		/* Responsive layout */
+		@media (max-width: 768px) {
+		    body {
+		        padding: 15px;
+		    }
+
+		    .overview-grid {
+		        grid-template-columns: 1fr;
+		    }
+
+		    .dashboard-card {
+		        padding: 16px;
+		        overflow-x: auto;
+		    }
+		}
+		/* Monthly expense summary table */
+		.monthly-table {
+		    width: 100%;
+		    border-collapse: collapse;
+		    margin-top: 15px;
+		}
+
+		.monthly-table th {
+		    background-color: #1e40af;
+		    color: white;
+		    padding: 14px;
+		    text-align: left;
+		}
+
+		.monthly-table td {
+		    padding: 14px;
+		    border-bottom: 1px solid #e2e8f0;
+		}
+
+		.monthly-table tbody tr:nth-child(even) {
+		    background-color: #f8fafc;
+		}
+
+		.monthly-table tbody tr:hover {
+		    background-color: #eff6ff;
+		}
+		
+		/* Chart containers */
+		.chart-container {
+		    position: relative;
+		    width: 100%;
+		    height: 350px;
+		    margin: 15px auto;
+		}
+
+		.category-chart-container {
+		    max-width: 450px;
+		    height: 350px;
+		    margin: 15px auto;
+		}
+		
+		/* Dashboard navigation */
+		.dashboard-actions {
+		    display: flex;
+		    flex-wrap: wrap;
+		    gap: 12px;
+		    margin: 20px 0 25px;
+		}
+
+		.dashboard-link {
+		    display: inline-block;
+		    padding: 12px 20px;
+		    background: #2563eb;
+		    color: white;
+		    text-decoration: none;
+		    border-radius: 6px;
+		    transition: 0.2s ease;
+		}
+
+		.dashboard-link:hover {
+		    background: #1d4ed8;
+		}
+
+		/* Responsive dashboard */
+		@media (max-width: 768px) {
+		    body {
+		        padding: 15px;
+		    }
+
+		    .container {
+		        width: 100%;
+		    }
+
+		    .dashboard-card {
+		        padding: 16px;
+		    }
+
+		    .chart-container {
+		        height: 280px;
+		    }
+
+		    .category-chart-container {
+		        height: 280px;
+		    }
+		}
+    </style>
+	
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>ExpenseWise Dashboard</h1>
+        <p class="welcome">
+            Welcome! Manage and track your expenses in one place.
+        </p>
+
+		<div class="dashboard-actions">
+
+		    <a th:href="@{/budget}" class="dashboard-link">
+		        Manage Monthly Budget
+		    </a>
+
+		</div>
+		
+		<div class="overview-grid">
+
+		    <div class="stat-card">
+		        <h3>Total Expenses</h3>
+		        <p>
+		            ₹ <span th:text="${#numbers.formatDecimal(totalExpenses, 1, 2)}">0.00</span>
+		        </p>
+		    </div>
+
+		    <div class="stat-card">
+		        <h3>Total Transactions</h3>
+		        <p th:text="${transactionCount}">0</p>
+		    </div>
+
+		    <div class="stat-card">
+		        <h3>Average Expense</h3>
+		        <p>
+		            ₹ <span th:text="${#numbers.formatDecimal(averageExpense, 1, 2)}">0.00</span>
+		        </p>
+		    </div>
+
+		</div>
+
+		
+
+		<div class="dashboard-card">
+
+		    <h2>Monthly Expense Summary</h2>
+
+		    <table class="monthly-table">
+
+		        <thead>
+		            <tr>
+		                <th>Year</th>
+		                <th>Month</th>
+		                <th>Total Expenses (₹)</th>
+		            </tr>
+		        </thead>
+
+		        <tbody>
+
+		            <tr th:each="expense : ${monthlyExpenses}">
+
+		                <td th:text="${expense[0]}">2026</td>
+
+		                <td th:text="${expense[1]}">10</td>
+
+		                <td>
+		                    ₹ <span th:text="${#numbers.formatDecimal(expense[2], 1, 2)}">0.00</span>
+		                </td>
+
+		            </tr>
+
+		            <tr th:if="${#lists.isEmpty(monthlyExpenses)}">
+		                <td colspan="3" style="text-align: center;">
+		                    No monthly expense data available yet.
+		                </td>
+		            </tr>
+
+		        </tbody>
+
+		    </table>
+
+		</div>
+		
+		<div class="dashboard-card">
+		    <h2>Monthly Expense Trend</h2>
+			<div class="chart-container">
+			    <canvas id="monthlyTrendChart"></canvas>
+			</div>
+
+		    <p th:if="${#lists.isEmpty(monthlyExpenses)}">
+		        No monthly expense data available yet.
+		    </p>
+		</div>
+		
+		<div class="dashboard-card">
+		    <h2>Category-wise Expense Chart</h2>
+
+			<div class="category-chart-container">
+			    <canvas id="categoryChart"></canvas>
+			</div>
+
+		    <p th:if="${#lists.isEmpty(categoryExpenses)}">
+		        No category expense data available yet.
+		    </p>
+		</div>
+
+        <div class="dashboard-card">
+            <h2>Manage Transactions</h2>
+            <p>Add, view, edit and delete your expenses.</p>
+
+            <a th:href="@{/transactions}" class="dashboard-link">
+                View Transactions
+            </a>
+        </div>
+
+    </div>
+	
+	<script th:inline="javascript">
+	    const categoryData = /*[[${categoryExpenses}]]*/ [];
+
+	    const categoryLabels = categoryData.map(item => item[0]);
+	    const categoryAmounts = categoryData.map(item => Number(item[1]));
+
+	    const chartCanvas = document.getElementById('categoryChart');
+
+	    if (chartCanvas && categoryLabels.length > 0) {
+	        new Chart(chartCanvas, {
+	            type: 'doughnut',
+	            data: {
+	                labels: categoryLabels,
+	                datasets: [{
+	                    label: 'Total Expenses',
+	                    data: categoryAmounts,
+	                    borderWidth: 2
+	                }]
+	            },
+	            options: {
+	                responsive: true,
+					maintainAspectRatio: false,
+	                plugins: {
+	                    legend: {
+	                        position: 'bottom'
+	                    },
+	                    tooltip: {
+	                        callbacks: {
+	                            label: function(context) {
+	                                return context.label + ': ₹' +
+	                                    context.parsed.toFixed(2);
+	                            }
+	                        }
+	                    }
+	                }
+	            }
+	        });
+	    }
+		
+		const monthlyData = /*[[${monthlyExpenses}]]*/ [];
+
+		const monthlyLabels = monthlyData.map(item => {
+		    const year = item[0];
+		    const month = String(item[1]).padStart(2, '0');
+
+		    return `${month}/${year}`;
+		});
+
+		const monthlyAmounts = monthlyData.map(item => Number(item[2]));
+
+		const monthlyCanvas = document.getElementById('monthlyTrendChart');
+
+		if (monthlyCanvas && monthlyLabels.length > 0) {
+		    new Chart(monthlyCanvas, {
+		        type: 'bar',
+
+		        data: {
+		            labels: monthlyLabels,
+		            datasets: [{
+		                label: 'Monthly Expenses (₹)',
+		                data: monthlyAmounts,
+		                borderWidth: 1
+		            }]
+		        },
+
+		        options: {
+		            responsive: true,
+					maintainAspectRatio: false,
+		            scales: {
+		                y: {
+		                    beginAtZero: true,
+		                    title: {
+		                        display: true,
+		                        text: 'Amount (₹)'
+		                    }
+		                },
+
+		                x: {
+		                    title: {
+		                        display: true,
+		                        text: 'Month'
+		                    }
+		                }
+		            },
+
+		            plugins: {
+		                legend: {
+		                    display: true,
+		                    position: 'bottom'
+		                }
+		            }
+		        }
+		    });
+		}
+	</script>
+	
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Budget - ExpenseWise</title>
+	<link rel="icon" type="image/png"
+	href="/images/expensewise-logo.png">
+    <style>
+		
+		* {
+		    box-sizing: border-box;
+		}
+
+		body {
+		    font-family: Arial, sans-serif;
+		    background-color: #f8fafc;
+		    margin: 0;
+		    padding: 30px;
+		    color: #1e293b;
+		}
+
+		.container {
+		    max-width: 900px;
+		    margin: 30px auto;
+		}
+
+		.panel {
+		    background: white;
+		    padding: 28px;
+		    margin-bottom: 24px;
+		    border-radius: 12px;
+		    border: 1px solid #e2e8f0;
+		    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		}
+
+		h1 {
+		    color: #1e40af;
+		    margin-top: 0;
+		    margin-bottom: 12px;
+		    font-size: 28px;
+		}
+
+		h2 {
+		    color: #1e40af;
+		    margin-top: 0;
+		}
+
+		.stats {
+		    display: grid;
+		    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		    gap: 18px;
+		    margin-top: 22px;
+		}
+
+		.stat {
+		    padding: 22px;
+		    background: #f8fafc;
+		    border: 1px solid #e2e8f0;
+		    border-radius: 10px;
+		}
+
+		.stat p {
+		    margin-top: 0;
+		    margin-bottom: 10px;
+		    color: #64748b;
+		    font-weight: 500;
+		}
+
+		.stat h2 {
+		    margin-bottom: 0;
+		    color: #1e293b;
+		    font-size: 23px;
+		    overflow-wrap: anywhere;
+		}
+
+		label {
+		    display: block;
+		    margin-top: 18px;
+		    margin-bottom: 7px;
+		    font-weight: bold;
+		    color: #334155;
+		}
+
+		input {
+		    width: 100%;
+		    padding: 12px;
+		    margin-top: 5px;
+		    border: 1px solid #cbd5e1;
+		    border-radius: 6px;
+		    font-size: 14px;
+		}
+
+		input:focus {
+		    outline: none;
+		    border-color: #2563eb;
+		    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+		}
+
+		button {
+		    width: 100%;
+		    margin-top: 25px;
+		    padding: 13px;
+		    background: #2563eb;
+		    color: white;
+		    border: none;
+		    border-radius: 6px;
+		    cursor: pointer;
+		    font-size: 15px;
+		    font-weight: bold;
+		    transition: 0.2s ease;
+		}
+
+		button:hover {
+		    background: #1d4ed8;
+		}
+
+		.message {
+		    padding: 13px;
+		    background: #dcfce7;
+		    color: #166534;
+		    border-radius: 6px;
+		}
+
+		.warning {
+		    padding: 15px;
+		    margin-top: 18px;
+		    border-radius: 8px;
+		    background: #fee2e2;
+		    color: #991b1b;
+		    border: 1px solid #fecaca;
+		}
+
+		.success {
+		    padding: 15px;
+		    margin-top: 18px;
+		    border-radius: 8px;
+		    background: #dcfce7;
+		    color: #166534;
+		    border: 1px solid #bbf7d0;
+		}
+
+		.progress-track {
+		    width: 100%;
+		    height: 16px;
+		    margin-top: 12px;
+		    background: #e2e8f0;
+		    border-radius: 10px;
+		    overflow: hidden;
+		}
+
+		.progress-fill {
+		    height: 100%;
+		    background: #2563eb;
+		    border-radius: 10px;
+		    transition: width 0.3s ease;
+		}
+
+		.back-link {
+		    display: inline-block;
+		    margin-top: 5px;
+		    color: #2563eb;
+		    text-decoration: none;
+		    font-weight: 500;
+		}
+
+		.back-link:hover {
+		    text-decoration: underline;
+		}
+
+		@media (max-width: 600px) {
+		    body {
+		        padding: 12px;
+		    }
+
+		    .container {
+		        margin: 15px auto;
+		    }
+
+		    .panel {
+		        padding: 20px;
+		    }
+
+		    h1 {
+		        font-size: 24px;
+		    }
+		}
+
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="panel">
+        <h1>Monthly Budget Tracker</h1>
+        <p>Set a monthly limit and keep track of your spending.</p>
+
+        <p class="message"
+           th:if="${message}"
+           th:text="${message}"></p>
+
+        <form th:action="@{/budget}" method="post">
+            <label for="month">Month (1–12)</label>
+            <input type="number" id="month" name="month"
+                   min="1" max="12" required
+                   th:value="${month}">
+
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year"
+                   min="2000" max="2100" required
+                   th:value="${year}">
+
+            <label for="amount">Budget Amount (₹)</label>
+            <input type="number" id="amount" name="amount"
+                   min="0.01" step="0.01" required
+                   placeholder="Enter your monthly budget">
+
+            <button type="submit">Save Monthly Budget</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Budget Summary</h2>
+        <p>
+            Selected period:
+            <strong>
+                <span th:text="${month}"></span> /
+                <span th:text="${year}"></span>
+            </strong>
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <p>Monthly Budget</p>
+                <h2>₹<span th:text="${#numbers.formatDecimal(budgetAmount, 1, 2)}"></span></h2>
+            </div>
+
+            <div class="stat">
+                <p>Total Spent</p>
+                <h2>₹<span th:text="${#numbers.formatDecimal(spent, 1, 2)}"></span></h2>
+            </div>
+
+            <div class="stat">
+                <p th:text="${remaining < 0 ? 'Amount Over Budget' : 'Remaining Budget'}">
+                    Remaining Budget
+                </p>
+                <h2>₹<span th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(remaining), 1, 2)}"></span></h2>
+            </div>
+        </div>
+
+        <div th:if="${budgetSet}">
+            <p>
+                Budget used:
+                <strong>
+                    <span th:text="${#numbers.formatDecimal(budgetAmount > 0 ? (spent / budgetAmount * 100) : 0, 1, 1)}"></span>%
+                </strong>
+            </p>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     th:style="|width: ${budgetAmount > 0 ? (spent / budgetAmount * 100 > 100 ? 100 : (spent / budgetAmount * 100 < 0 ? 0 : spent / budgetAmount * 100)) : 0}%;|">
+                </div>
+            </div>
+
+            <div class="warning" th:if="${overBudget}">
+                <strong>Budget exceeded!</strong>
+                Your spending is higher than your monthly budget.
+            </div>
+
+            <div class="success" th:if="${!overBudget}">
+                You're within your monthly budget. Keep it up!
+            </div>
+        </div>
+
+        <p th:unless="${budgetSet}">
+            No budget has been set for this month yet. Enter an amount above to get started.
+        </p>
+    </div>
+
+    <a class="back-link" th:href="@{/transactions/dashboard}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

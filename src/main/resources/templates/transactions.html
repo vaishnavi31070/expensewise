@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseWise - Transactions</title>
+	<link rel="icon" type="image/png"
+	href="/images/expensewise-logo.png">
+    <style>
+		body {
+		    font-family: Arial, sans-serif;
+		    margin: 0;
+		    padding: 30px;
+		    background-color: #f8fafc;
+		    color: #1e293b;
+		    line-height: 1.6;
+		}
+
+		h1 {
+		    color: #1e3a8a;
+		    font-size: 30px;
+		    margin-bottom: 8px;
+		}
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .add-button, .edit-button, .delete-button {
+            display: inline-block;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-button {
+            background-color: #2563eb;
+            padding: 10px 18px;
+        }
+
+        .edit-button {
+            background-color: #16a34a;
+        }
+
+        .delete-button {
+            background-color: #dc2626;
+        }
+
+		.action-form {
+		    display: inline;
+		    margin: 0;
+		}
+
+		td.actions-cell {
+		    text-align: center;
+		    vertical-align: middle;
+		    white-space: nowrap;
+		}
+
+		.edit-button,
+		.delete-button {
+		    min-width: 65px;
+		    padding: 8px 10px;
+		    margin: 2px;
+		    text-align: center;
+		    box-sizing: border-box;
+		}
+
+        .message {
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .empty-message {
+            margin-top: 20px;
+            color: #666;
+        }
+		
+		.total-expenses {
+		    margin-top: 20px;
+		    padding: 18px 22px;
+		    background-color: #dbeafe;
+		    border-left: 5px solid #2563eb;
+		    border-radius: 8px;
+		    max-width: 350px;
+		}
+
+		.total-expenses h2 {
+		    margin: 0 0 8px;
+		    color: #1e40af;
+		    font-size: 18px;
+		}
+
+		.total-expenses p {
+		    margin: 0;
+		    color: #1d4ed8;
+		    font-size: 28px;
+		    font-weight: bold;
+		}
+		
+		.category-summary {
+		    margin-top: 25px;
+		    padding: 20px;
+		    background-color: white;
+		    border-radius: 8px;
+		    box-shadow: 0 2px 8px #e5e7eb;
+		}
+
+		.category-summary h2 {
+		    color: #2563eb;
+		    margin-top: 0;
+		}
+
+		.category-summary table {
+		    margin-top: 12px;
+		}
+
+		.category-summary .category-total {
+		    font-weight: bold;
+		    color: #166534;
+		}
+		
+		
+		.date-filter {
+		    margin-top: 20px;
+		    margin-bottom: 20px;
+		    padding: 20px;
+		    background: white;
+		    border-radius: 8px;
+		    box-shadow: 0 2px 8px #e5e7eb;
+		}
+
+		.date-filter h2 {
+		    margin-top: 0;
+		    color: #2563eb;
+		}
+
+		.date-filter form {
+		    display: flex;
+		    flex-wrap: wrap;
+		    align-items: end;
+		    gap: 12px;
+		}
+
+		.date-filter label {
+		    display: flex;
+		    flex-direction: column;
+		    gap: 6px;
+		}
+
+		.date-filter input {
+		    padding: 9px;
+		    border: 1px solid #ccc;
+		    border-radius: 5px;
+		}
+
+		.date-filter button,
+		.clear-filter {
+		    padding: 10px 14px;
+		    border: none;
+		    border-radius: 5px;
+		    background: #2563eb;
+		    color: white;
+		    text-decoration: none;
+		    cursor: pointer;
+		}
+		.search-section {
+		    margin-top: 20px;
+		    margin-bottom: 20px;
+		    padding: 20px;
+		    background: white;
+		    border-radius: 8px;
+		    box-shadow: 0 2px 8px #e5e7eb;
+		}
+
+		.search-section h2 {
+		    margin-top: 0;
+		    color: #2563eb;
+		}
+
+		.search-section form {
+		    display: flex;
+		    flex-wrap: wrap;
+		    gap: 10px;
+		    align-items: center;
+		}
+
+		.search-section input {
+		    padding: 10px;
+		    border: 1px solid #ccc;
+		    border-radius: 5px;
+		    min-width: 250px;
+		}
+
+		.search-section button {
+		    padding: 10px 16px;
+		    background: #2563eb;
+		    color: white;
+		    border: none;
+		    border-radius: 5px;
+		    cursor: pointer;
+		}
+
+		.search-section .clear-search {
+		    padding: 10px 16px;
+		    background: #6b7280;
+		    color: white;
+		    border-radius: 5px;
+		    text-decoration: none;
+		}
+		
+		.import-form {
+		    display: inline-block;
+		    margin-left: 10px;
+		}
+
+		.import-button {
+		    padding: 10px 18px;
+		    background-color: #7c3aed;
+		    color: white;
+		    border: none;
+		    border-radius: 5px;
+		    cursor: pointer;
+		    font-size: 14px;
+		}
+		
+		/* Main page layout */
+		.page-container {
+		    max-width: 1400px;
+		    margin: auto;
+		}
+
+		/* Action buttons */
+		.add-button,
+		.edit-button,
+		.delete-button,
+		.import-button {
+		    transition: 0.2s ease;
+		}
+
+		.add-button:hover,
+		.edit-button:hover,
+		.delete-button:hover,
+		.import-button:hover {
+		    opacity: 0.85;
+		}
+
+		/* Summary and filter cards */
+		.date-filter,
+		.search-section,
+		.category-summary {
+		    border: 1px solid #e2e8f0;
+		    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+		}
+
+		/* Total expense card */
+		.total-expenses {
+		    border-left: 5px solid #2563eb;
+		    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+		}
+
+		/* Transactions table */
+		table {
+		    border-radius: 8px;
+		    overflow: hidden;
+		    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+		}
+
+		th {
+		    background-color: #1e40af;
+		}
+
+		tbody tr:nth-child(even) {
+		    background-color: #f8fafc;
+		}
+
+		tbody tr:hover {
+		    background-color: #eff6ff;
+		}
+		
+		/* Responsive layout */
+		@media (max-width: 768px) {
+		    body {
+		        padding: 15px;
+		    }
+
+		    .search-section input {
+		        min-width: 100%;
+		        box-sizing: border-box;
+		    }
+
+		    table {
+		        font-size: 13px;
+		    }
+
+		    th, td {
+		        padding: 8px;
+		    }
+
+		    .import-form {
+		        display: block;
+		        margin: 12px 0;
+		    }
+		}
+		.table-container {
+		    width: 100%;
+		    overflow-x: auto;
+		    margin-top: 20px;
+		}
+
+		.table-container table {
+		    min-width: 900px;
+		}
+    </style>
+</head>
+
+<body>
+
+    <h1>ExpenseWise - Transactions</h1>
+
+    <a class="add-button" th:href="@{/transactions/add}">
+        + Add Transaction
+    </a>
+	
+	<a class="add-button"
+	   th:href="@{/transactions/dashboard}"
+	   style="background-color: #7c3aed; margin-left: 10px;">
+	    Dashboard
+	</a>
+	
+	<a class="add-button"
+	   th:href="@{/transactions/export}"
+	   style="background-color: #16a34a; margin-left: 10px;">
+	    Export CSV
+	</a>
+	
+	<form class="import-form"
+	      th:action="@{/transactions/import}"
+	      method="post"
+	      enctype="multipart/form-data">
+
+	    <input type="file"
+	           name="file"
+	           accept=".csv"
+	           required>
+
+	    <button type="submit" class="import-button">
+	        Import CSV
+	    </button>
+
+	</form>
+    <p>Here you can view your recorded expenses.</p>
+	
+	
+	<!-- Date-wise Expense Filter -->
+	<div class="date-filter">
+	    <h2>Filter Expenses by Date</h2>
+
+	    <form th:action="@{/transactions/filter}" method="get">
+	        <label for="startDate">Start Date</label>
+	        <input type="date"
+	               id="startDate"
+	               name="startDate"
+	               th:value="${startDate}"
+	               required>
+
+	        <label for="endDate">End Date</label>
+	        <input type="date"
+	               id="endDate"
+	               name="endDate"
+	               th:value="${endDate}"
+	               required>
+
+	        <button type="submit">Filter</button>
+
+	        <a th:href="@{/transactions}" class="clear-filter">
+	            Clear Filter
+	        </a>
+	    </form>
+	</div>
+
+	<!-- Search Transactions -->
+	<div class="search-section">
+
+	    <h2>Search Transactions</h2>
+
+	    <form th:action="@{/transactions/search}" method="get">
+
+	        <input type="text"
+	               name="keyword"
+	               placeholder="Search by title or category..."
+	               th:value="${keyword}">
+
+	        <button type="submit">Search</button>
+
+	        <a th:href="@{/transactions}" class="clear-search">
+	            Clear Search
+	        </a>
+
+	    </form>
+
+	    <p th:if="${searched}">
+	        Search results for:
+	        <strong th:text="${keyword}"></strong>
+	    </p>
+
+	</div>
+	
+	<div class="total-expenses">
+	    <h2>Total Expenses</h2>
+	    <p>
+	        ₹ <span th:text="${#numbers.formatDecimal(totalExpenses, 1, 2)}">0.00</span>
+	    </p>
+	</div>
+	
+	
+	<div class="category-summary">
+	    <h2>Category-wise Expense Summary</h2>
+
+	    <table>
+	        <thead>
+	            <tr>
+	                <th>Category</th>
+	                <th>Total Spent (₹)</th>
+	            </tr>
+	        </thead>
+
+	        <tbody>
+	            <tr th:each="category : ${categoryExpenses}">
+	                <td th:text="${category[0]}"></td>
+	                <td class="category-total"
+	                    th:text="${#numbers.formatDecimal(category[1], 1, 2)}"></td>
+	            </tr>
+
+	            <tr th:if="${#lists.isEmpty(categoryExpenses)}">
+	                <td colspan="2">No expenses recorded yet.</td>
+	            </tr>
+	        </tbody>
+	    </table>
+	</div>
+
+    <p class="message success"
+       th:if="${successMessage}"
+       th:text="${successMessage}"></p>
+
+    <p class="message error"
+       th:if="${errorMessage}"
+       th:text="${errorMessage}"></p>
+
+	<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="transaction : ${transactions}">
+                <td th:text="${transaction.id}"></td>
+                <td th:text="${transaction.title}"></td>
+                <td th:text="${transaction.amount}"></td>
+                <td th:text="${transaction.category}"></td>
+                <td th:text="${transaction.date}"></td>
+                <td th:text="${transaction.description}"></td>
+
+                <td class="actions-cell">
+                    <a class="edit-button"
+                       th:href="@{/transactions/edit/{id}(id=${transaction.id})}">
+                        Edit
+                    </a>
+
+                    <form class="action-form"
+                          th:action="@{/transactions/delete/{id}(id=${transaction.id})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to delete this expense?');">
+
+                        <button class="delete-button" type="submit">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+	</div>
+    <p class="empty-message"
+       th:if="${#lists.isEmpty(transactions)}">
+        No transactions found yet.
+    </p>
+
+    <a class="back-link" th:href="@{/}">
+        Back to Home
+    </a>
+
+</body>
+</html>

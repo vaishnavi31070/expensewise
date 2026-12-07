@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Expense - ExpenseWise</title>
+	<link rel="icon" type="image/png"
+	href="/images/expensewise-logo.png">
+    <style>
+		
+		body {
+		    font-family: Arial, sans-serif;
+		    background-color: #f8fafc;
+		    margin: 0;
+		    padding: 30px;
+		    color: #1e293b;
+		}
+
+		.container {
+		    max-width: 600px;
+		    margin: 30px auto;
+		    background: white;
+		    padding: 30px;
+		    border-radius: 12px;
+		    border: 1px solid #e2e8f0;
+		    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		}
+
+		h2 {
+		    text-align: center;
+		    color: #1e40af;
+		    margin-top: 0;
+		    margin-bottom: 25px;
+		    font-size: 28px;
+		}
+
+		label {
+		    display: block;
+		    margin-top: 18px;
+		    margin-bottom: 7px;
+		    font-weight: bold;
+		    color: #334155;
+		}
+
+		input, textarea, select {
+		    width: 100%;
+		    padding: 12px;
+		    box-sizing: border-box;
+		    border: 1px solid #cbd5e1;
+		    border-radius: 6px;
+		    font-size: 14px;
+		    background-color: #fff;
+		    transition: 0.2s ease;
+		}
+
+		input:focus, textarea:focus, select:focus {
+		    outline: none;
+		    border-color: #2563eb;
+		    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+		}
+
+		textarea {
+		    resize: vertical;
+		}
+
+		button {
+		    width: 100%;
+		    margin-top: 25px;
+		    padding: 12px 22px;
+		    background-color: #2563eb;
+		    color: white;
+		    border: none;
+		    border-radius: 6px;
+		    cursor: pointer;
+		    font-size: 15px;
+		    font-weight: bold;
+		    transition: 0.2s ease;
+		}
+
+		button:hover {
+		    background-color: #1d4ed8;
+		}
+
+		a {
+		    display: block;
+		    text-align: center;
+		    margin-top: 20px;
+		    color: #2563eb;
+		    text-decoration: none;
+		    font-weight: 500;
+		}
+
+		a:hover {
+		    text-decoration: underline;
+		}
+
+		.error {
+		    color: #dc2626;
+		    font-size: 13px;
+		    margin-top: 5px;
+		    display: block;
+		}
+
+		@media (max-width: 600px) {
+		    body {
+		        padding: 12px;
+		    }
+
+		    .container {
+		        margin: 15px auto;
+		        padding: 20px;
+		    }
+
+		    h2 {
+		        font-size: 24px;
+		    }
+		}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Expense</h2>
+
+    <form th:action="@{/transactions/update/{id}(id=${transaction.id})}"
+          th:object="${transaction}"
+          method="post">
+
+        <label for="title">Title</label>
+
+        <input type="text"
+               id="title"
+               th:field="*{title}"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('title')}"
+              th:errors="*{title}"></span>
+
+
+        <label for="amount">Amount (₹)</label>
+
+        <input type="number"
+               id="amount"
+               th:field="*{amount}"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('amount')}"
+              th:errors="*{amount}"></span>
+
+
+        <label for="category">Category</label>
+
+        <input type="text"
+               id="category"
+               th:field="*{category}"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('category')}"
+              th:errors="*{category}"></span>
+
+
+        <label for="date">Date</label>
+
+        <input type="date"
+               id="date"
+               th:field="*{date}"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('date')}"
+              th:errors="*{date}"></span>
+
+
+        <label for="description">Description</label>
+
+        <textarea id="description"
+                  th:field="*{description}"
+                  rows="3"></textarea>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('description')}"
+              th:errors="*{description}"></span>
+
+
+        <button type="submit">Update Expense</button>
+
+    </form>
+
+    <a th:href="@{/transactions}">Cancel and return to expenses</a>
+
+</div>
+
+</body>
+</html>
