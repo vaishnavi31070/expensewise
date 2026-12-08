@@ -108,36 +108,38 @@ public class TransactionController {
                 });
     }
 
- // Update an existing transaction
+    // Update an existing transaction
     @PostMapping("/update/{id}")
     public String updateTransaction(
-            @PathVariable Long id,
-            @Valid @ModelAttribute Transaction transaction,
-            BindingResult bindingResult,
-            RedirectAttributes redirectAttributes) {
+        @PathVariable Long id,
+        @Valid @ModelAttribute Transaction transaction,
+        BindingResult bindingResult,
+        RedirectAttributes redirectAttributes) {
 
-        if (bindingResult.hasErrors()) {
-            transaction.setId(id);
-            return "edit-transaction";
-        }
+    	if (bindingResult.hasErrors()) {
+    		transaction.setId(id);
+    		return "edit-transaction";
+    	}
 
-        return transactionService.getTransactionById(id)
-                .map(existingTransaction -> {
-                    transaction.setId(id);
-                    transactionService.saveTransaction(transaction);
+    	try {
+    		transaction.setId(id);
+    		transactionService.saveTransaction(transaction);
 
-                    redirectAttributes.addFlashAttribute(
-                            "successMessage",
-                            "Transaction updated successfully!");
+    		redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Transaction updated successfully!");
 
-                    return "redirect:/transactions";
-                })
-                .orElseGet(() -> {
-                    redirectAttributes.addFlashAttribute(
-                            "errorMessage", "Transaction not found!");
-                    return "redirect:/transactions";
-                });
+    	} catch (IllegalArgumentException e) {
+
+    		redirectAttributes.addFlashAttribute(
+                "errorMessage",
+                "Transaction not found!");
+
+    	}
+
+    	return "redirect:/transactions";
     }
+
 
     // Delete a transaction
     @PostMapping("/delete/{id}")
@@ -172,7 +174,17 @@ public class TransactionController {
     		LocalDate endDate,
 
     		Model model) {
-
+    	
+    	if (startDate.isAfter(endDate)) {
+    	    model.addAttribute("transactions", java.util.Collections.emptyList());
+    	    model.addAttribute("totalExpenses", 0.0);
+    	    model.addAttribute("categoryExpenses",
+    	            java.util.Collections.emptyList());
+    	    model.addAttribute("errorMessage",
+    	            "Start date cannot be later than end date.");
+    	    return "transactions";
+    	}
+    	
     	List<Transaction> transactions =
     			transactionService.getTransactionsByDateRange(
     					startDate, endDate);

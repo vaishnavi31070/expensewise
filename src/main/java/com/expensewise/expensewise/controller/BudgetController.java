@@ -59,31 +59,37 @@ public class BudgetController {
         return "budget";
     }
 
-    @PostMapping("/budget")
-    public String saveBudget(
-            @RequestParam Integer month,
-            @RequestParam Integer year,
-            @RequestParam Double amount,
-            RedirectAttributes redirectAttributes) {
 
-        if (month < 1 || month > 12 || year < 2000 || year > 2100
-                || amount <= 0 || !Double.isFinite(amount)) {
-            redirectAttributes.addFlashAttribute(
-                    "message",
-                    "Please enter a valid month, year, and positive budget amount.");
-            return "redirect:/budget";
-        }
+@PostMapping("/budget")
+public String saveBudget(
+        @RequestParam Integer month,
+        @RequestParam Integer year,
+        @RequestParam Double amount,
+        RedirectAttributes redirectAttributes) {
 
-        Budget budget = new Budget();
-        budget.setMonth(month);
-        budget.setYear(year);
-        budget.setAmount(amount);
-
-        budgetService.saveBudget(budget);
+    if (month == null || year == null || amount == null
+            || month < 1 || month > 12
+            || year < 2000 || year > 2100
+            || !Double.isFinite(amount) || amount <= 0) {
 
         redirectAttributes.addFlashAttribute(
-                "message", "Monthly budget saved successfully!");
+                "message",
+                "Please enter a valid month, year, and positive budget amount.");
 
-        return "redirect:/budget?month=" + month + "&year=" + year;
+        return "redirect:/budget";
     }
+
+    Budget budget = new Budget();
+    budget.setMonth(month);
+    budget.setYear(year);
+    budget.setAmount(amount);
+
+    budgetService.saveBudget(budget);
+
+    redirectAttributes.addFlashAttribute(
+            "message", "Monthly budget saved successfully!");
+
+    return "redirect:/budget?month=" + month + "&year=" + year;
+}
+
 }

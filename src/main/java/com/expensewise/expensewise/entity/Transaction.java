@@ -13,6 +13,10 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
+
 @Entity
 public class Transaction {
 
@@ -36,6 +40,10 @@ public class Transaction {
     @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+    
     public Transaction() {
     }
 
@@ -85,5 +93,13 @@ public class Transaction {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

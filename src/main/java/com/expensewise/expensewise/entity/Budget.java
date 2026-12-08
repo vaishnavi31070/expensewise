@@ -6,8 +6,21 @@ import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
+@Table(
+    name = "budget",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            columnNames = {"user_id", "month", "year"}
+        )
+    }
+)
 public class Budget {
 
     @Id
@@ -22,6 +35,10 @@ public class Budget {
 
     @Column(nullable = false)
     private Double amount;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public Budget() {
     }
@@ -56,5 +73,13 @@ public class Budget {
 
     public void setAmount(Double amount) {
         this.amount = amount;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

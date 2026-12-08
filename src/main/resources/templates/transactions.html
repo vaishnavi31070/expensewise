@@ -365,6 +365,17 @@
 	    Dashboard
 	</a>
 	
+	<form th:action="@{/logout}" method="post"
+	      style="display: inline-block; margin-left: 10px;">
+
+	    <button type="submit"
+	            class="add-button"
+	            style="background-color: #dc2626;">
+	        Logout
+	    </button>
+
+	</form>
+	
 	<a class="add-button"
 	   th:href="@{/transactions/export}"
 	   style="background-color: #16a34a; margin-left: 10px;">

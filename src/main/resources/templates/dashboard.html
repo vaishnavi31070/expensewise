@@ -238,11 +238,21 @@
         </p>
 
 		<div class="dashboard-actions">
-
 		    <a th:href="@{/budget}" class="dashboard-link">
 		        Manage Monthly Budget
 		    </a>
-
+		    <form th:action="@{/logout}" method="post"
+		          style="display: inline-block;">
+		        <button type="submit"
+		                style="padding: 12px 20px;
+		                       background: #dc2626;
+		                       color: white;
+		                       border: none;
+		                       border-radius: 6px;
+		                       cursor: pointer;">
+		            Logout
+		        </button>
+		    </form>
 		</div>
 		
 		<div class="overview-grid">
